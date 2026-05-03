@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – Smart Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><span class="logo-icon">💰</span> Expense Tracker</div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="add-expense.html">➕ Add Expense</a></li>
+        <li><a href="budget.html">💼 Budget</a></li>
+        <li><a href="charts.html">📊 Charts</a></li>
+        <li><a href="insights.html">💡 Insights</a></li>
+        <li><a href="contact.html" class="active">📬 Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <div class="page-header">
+      <h1>📬 Contact Us</h1>
+      <p>Questions or feedback? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Smart Expense Tracker is a college project built to help students
+           track their daily spending in a simple, clean way.</p>
+        <div class="contact-detail"><span class="icon">📧</span><span>nibha.s25128@csds.rishihood.edu.in</span></div>
+        <div class="contact-detail"><span class="icon">📍</span><span>Rishihood University, Sonipat, Haryana</span></div>
+        <div class="contact-detail"><span class="icon">🐙</span><span>https://github.com/NibhaChaudhary06/Webdev-capstone</span></div>
+        <div class="contact-detail"><span class="icon">📱</span><span>+91 98765 43210 , +91 95885 57956</span></div>
+      </div>
+
+      <div class="form-card" style="margin:0;">
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" placeholder="e.g. Arjun Kumar" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" placeholder="e.g. arjun@email.com" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" rows="4" placeholder="Write your message here…"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <button class="btn-primary" onclick="sendMessage()">📤 Send Message</button>
+          </div>
+
+          <div class="form-group full-width">
+            <div class="alert" id="cAlert"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Smart Expense Tracker &copy; 2025 &nbsp;|&nbsp; Made with using HTML, CSS, JS &amp; Flask</p>
+  </footer>
+
+  <script>
+    document.getElementById("hamburger").addEventListener("click", function() {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    function sendMessage() {
+      const name  = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg   = document.getElementById("cMsg").value.trim();
+      const alert = document.getElementById("cAlert");
+
+      if (!name || !email || !msg) {
+        alert.textContent   = "❌ Please fill in all fields.";
+        alert.className     = "alert error";
+        alert.style.display = "block";
+        return;
+      }
+
+      alert.textContent   = "✅ Thanks " + name + "! Your message has been received.";
+      alert.className     = "alert success";
+      alert.style.display = "block";
+
+      document.getElementById("cName").value  = "";
+      document.getElementById("cEmail").value = "";
+      document.getElementById("cMsg").value   = "";
+    }
+  </script>
+</body>
+</html>
